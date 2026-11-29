@@ -19,13 +19,25 @@ async function generateUniqueCode() {
   return code;
 }
 
+// GROUP_ID bitta yoki vergul bilan ajratilgan bir nechta guruh ID bo'lishi mumkin
+// (masalan: -1001111111111,-1002222222222). Ulardan ISTALGANIGA a'zo bo'lsa kifoya.
+function groupIds() {
+  return String(GROUP_ID || '')
+    .split(/[\s,;]+/)
+    .map(x => x.trim())
+    .filter(Boolean);
+}
+
 async function checkMembership(userId, telegram) {
-  try {
-    const member = await telegram.getChatMember(GROUP_ID, userId);
-    return ['member', 'administrator', 'creator'].includes(member.status);
-  } catch (e) {
-    return false;
+  for (const gid of groupIds()) {
+    try {
+      const member = await telegram.getChatMember(gid, userId);
+      if (['member', 'administrator', 'creator'].includes(member.status)) return true;
+    } catch (e) {
+      // bu guruhda tekshirib bo'lmadi — keyingisiga o'tamiz
+    }
   }
+  return false;
 }
 
 // Bot faqat shaxsiy chatdagi xabarlarga munosabat bildiradi, guruhga aralashmaydi

@@ -36,7 +36,13 @@ async function api(url, method = 'GET', body = null) {
 function renderRegister() {
   app.innerHTML = '';
   const wrap = el('div', 'screen register');
-  wrap.appendChild(el('h2', '', "Attestatsiya testi"));
+  wrap.appendChild(el('div', 'hero',
+    `<div class="monogram">N<span>O</span></div>
+     <h1>Nargiza Olimovna</h1>
+     <div class="sub">akademiyasi</div>
+     <div class="sub2">Attestatsiya · Diagnostik test</div>
+     <div class="chips"><span class="chip">📝 Test</span><span class="chip">⏱ 105 daqiqa</span><span class="chip">📊 Natija va tahlil</span></div>`));
+  const card = el('div', 'form-card');
 
   const nameInput = el('input', 'field');
   nameInput.placeholder = 'Ism Familiya';
@@ -85,11 +91,20 @@ function renderRegister() {
     }
   };
 
-  wrap.appendChild(nameInput);
-  wrap.appendChild(codeInput);
-  wrap.appendChild(toifaWrap);
-  wrap.appendChild(reminder);
-  wrap.appendChild(startBtn);
+  card.appendChild(el('label', 'field-label', 'Ism va familiyangiz'));
+  card.appendChild(nameInput);
+  card.appendChild(el('label', 'field-label', 'Test kodi'));
+  card.appendChild(codeInput);
+  card.appendChild(el('label', 'field-label', 'Toifangizni belgilang'));
+  card.appendChild(toifaWrap);
+  card.appendChild(reminder);
+  card.appendChild(startBtn);
+  wrap.appendChild(card);
+  wrap.appendChild(el('div', 'steps',
+    `<div class="step"><b>1</b><span>Ism va test kodini kiriting</span></div>
+     <div class="step"><b>2</b><span>Testni yechib, «Yakunlash» ni bosing</span></div>
+     <div class="step"><b>3</b><span>Natija va tahlilni oling</span></div>`));
+  wrap.appendChild(el('div', 'foot', 'Nargiza Olimovna akademiyasi · Omad tilaymiz! 🌟'));
   app.appendChild(wrap);
 }
 
@@ -120,6 +135,7 @@ function renderTest() {
   clearInterval(state.timerInterval);
   app.innerHTML = '';
   const wrap = el('div', 'screen test');
+  wrap.appendChild(el('div', 'brand-strip', 'Nargiza Olimovna akademiyasi'));
 
   const topBar = el('div', 'top-bar');
   const timerEl = el('div', 'timer', '');
@@ -224,15 +240,17 @@ async function doFinish() {
 function renderResult(score, tierText, correctCount, totalQuestions) {
   app.innerHTML = '';
   const wrap = el('div', 'screen result');
-  wrap.appendChild(el('h2', '', 'Test yakunlandi'));
-  wrap.appendChild(el('div', 'score', `${score}/100`));
-  wrap.appendChild(el('div', 'result-stats',
+  const card = el('div', 'result-card');
+  card.appendChild(el('h2', '', '✅ Test yakunlandi'));
+  card.appendChild(el('div', 'score', `${score}<span>/100</span>`));
+  card.appendChild(el('div', 'result-stats',
     `To'g'ri javoblar soni: <b>${correctCount}/${totalQuestions}</b><br>Umumiy to'plangan ball: <b>${score}/100</b>`
   ));
-  wrap.appendChild(el('div', 'tier-text', tierText.replace(/\n/g, '<br>')));
+  card.appendChild(el('div', 'tier-text', tierText.replace(/\n/g, '<br>')));
   const reviewBtn = el('button', 'primary-btn', "📊 Tahlil va javoblarni ko'rish");
   reviewBtn.onclick = () => renderReview(state.attemptId);
-  wrap.appendChild(reviewBtn);
+  card.appendChild(reviewBtn);
+  wrap.appendChild(card);
   app.appendChild(wrap);
 }
 

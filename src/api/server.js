@@ -8,7 +8,10 @@ const { BOT_TOKEN, ADMIN_ID, TEST_DURATION_MIN, MAX_ATTEMPTS, PUBLIC_URL } = req
 function createApp(bot, checkMembership) {
   const app = express();
   app.use(express.json());
-  app.use(express.static(path.join(__dirname, '..', '..', 'public')));
+  app.use(express.static(path.join(__dirname, '..', '..', 'public'), {
+    // Telegram WebView eski dizaynni keshdan ko'rsatmasligi uchun
+    setHeaders: (res) => res.setHeader('Cache-Control', 'no-store, max-age=0'),
+  }));
 
   function auth(req, res, next) {
     const initData = req.body.initData || req.query.initData;
